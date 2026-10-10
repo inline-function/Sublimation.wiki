@@ -4,7 +4,7 @@
 
 语言名取自物理现象「凝华」——气态不经液态直接成固态。正如本文的命题不经运行时、直接在编译期析出为程序的静态保证。
 
-> ✅ v2.0 完成：空安全 / 可变性控制 / 异步 + HKT 高阶类型，350 项测试全绿
+> ✅ v2.0 完成：空安全 / 可变性控制 / 异步 + HKT / 标准库补全 / 报错能力增强，369 项测试全绿
 
 ## 核心特性
 
@@ -20,6 +20,8 @@
 - **可变性控制（v2.0）**——`@mut` 显式可变 + `immutable<T>` 不可变命题 + `untouch<param>` 形参只读保证。
 - **异步（v2.0）**——`@async` 函数 + `Task` 并发 + `Channel` 通信 + 自动 `await` 挂起点；`main` 天然 async。
 - **高阶类型 HKT（v2.0）**——`[F[_]]` kind 形参、`impl Functor for List[a]` 字典占位、kind 合一 `F[A]~List[Nat]`。
+- **标准库（v2.0 补全）**——字符串扩展（strUpper/strLower/strTrim/startsWith/endsWith/strReplace/strSplit/strIndexOf）、Math 扩展（min/max/clamp/round/sin/cos/tan）、IO 扩展（appendFile/fileExists/readDir）、Time/Random（timeNow/rand）、List 补全（any/all/indexOf/slice/sortBy）。
+- **报错能力增强（v2.0）**——诊断自带源码行片段+箭头、`explain <CODE>` 解释子命令、`W-UNUSED` 未使用警告、53+ 个诊断码（错误 E- / 警告 W- / 提示 H-）。
 
 ## 快速开始
 
@@ -44,6 +46,8 @@ node out.js                              # 运行
 | [副作用与可变性控制](副作用与可变性控制) | 纯度规范、@mut/immutable/untouch |
 | [异步](异步) | v2.0 异步（@async/Task/Channel） |
 | [高阶类型](高阶类型) | v2.0 HKT（kind/字典分发/kind 合一） |
+| [标准库](标准库) | v2.0 标准库与内建（字符串/List/IO/Math/Time/Random） |
+| [报错与诊断](报错与诊断) | 诊断码索引、`--explain`、源码片段、W-UNUSED |
 | [术语表](术语表) | 专门术语收拢（定义 → 出处） |
 
 仓库完整文档见 https://github.com/inline-function/Sublimation/blob/main/doc/
