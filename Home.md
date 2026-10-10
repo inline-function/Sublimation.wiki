@@ -33,6 +33,16 @@ node out.js                              # 运行
 
 详见 [快速上手](快速上手)。
 
+## 吉祥物：芙芙莎明（5-HT）
+
+Sublimation 的社区情绪稳定剂——桃发黑眼圈、头顶 ∀ 发光发夹、λ 工牌 + 苯环，**命苦但温柔，表情包管够**。
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/inline-function/Sublimation/main/brand/5-HT/表情包/灵感.jpg" alt="芙芙莎明 · 灵感" width="150"/>
+</p>
+
+完整形象设定见仓库 [`brand/5-HT/形象.md`](https://github.com/inline-function/Sublimation/blob/main/brand/5-HT/形象.md)。
+
 ## 文档导航
 
 | 页面 | 内容 |
