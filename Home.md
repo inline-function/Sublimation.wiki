@@ -1,63 +1,161 @@
-# Sublimation（凝华）
+# Sublimation 快速上手
 
-**把类型系统与程序逻辑融合的编程语言。Kotlin 手写编译器，零第三方依赖，源码直接编译为 JavaScript。**
+**Sublimation（凝华）**是一门带自动证明的静态类型语言：类型里的命题可以交给编译器自动证明，证明通过才给编译，失败即编译错误。语法像 Kotlin，编译到 JavaScript，node 直接跑。
 
-语言名取自物理现象「凝华」——气态不经液态直接成固态。正如本文的命题不经运行时、直接在编译期析出为程序的静态保证。
-
-> ✅ v2.0 完成：空安全 / 可变性控制 / 异步 + HKT / 标准库补全 / 报错能力增强，369 项测试全绿
-
-## 核心特性
-
-- **上下文弥散（命题系统）**——函数类型携带前置/后置命题，调用前必须满足什么、调用后能保证什么，写进类型本身。用户写普通代码，编译器自动推理。
-- **目录即模块（P0）**——一个目录 = 一个模块，`<模块名>.settings` 显式挂载；根目录下的 `stdlib/` 隐式挂载给所有模块。
-- **类型类**——Haskell 的拼写、Rust 的机制：`class Show[T] { fun show(): Str }` + `impl Show for Grade { ... }`。
-- **真模式匹配 `when`**——解构、嵌套构造子、守卫、穷尽性判定（Java 式 switch 已全盘废弃）。
-- **纯度受控**——函数默认且只能为纯；禁止调用非纯内建、禁止写外部变量，除非用 `unchecked` 逃逸。
-- **一切运算符皆函数**——`1 + 1` 等价于 `+(1,1)`，二元函数即可中缀；支持自定义运算符。
-- **数值类型**——`Nat`（自然数）/ `Int`（整数）/ `Rat`（有理数）。
-- **零运行时库**——源到源生成纯 JavaScript，`node` 直接运行。
-- **空安全（v2.0）**——`T?` 可空类型 + `?:` Elvis + `?T` 类型测 + `is T` 智能转换自动收窄。
-- **可变性控制（v2.0）**——`@mut` 显式可变 + `immutable<T>` 不可变命题 + `untouch<param>` 形参只读保证。
-- **异步（v2.0）**——`@async` 函数 + `Task` 并发 + `Channel` 通信 + 自动 `await` 挂起点；`main` 天然 async。
-- **高阶类型 HKT（v2.0）**——`[F[_]]` kind 形参、`impl Functor for List[a]` 字典占位、kind 合一 `F[A]~List[Nat]`。
-- **标准库（v2.0 补全）**——字符串扩展（strUpper/strLower/strTrim/startsWith/endsWith/strReplace/strSplit/strIndexOf）、Math 扩展（min/max/clamp/round/sin/cos/tan）、IO 扩展（appendFile/fileExists/readDir）、Time/Random（timeNow/rand）、List 补全（any/all/indexOf/slice/sortBy）。
-- **报错能力增强（v2.0）**——诊断自带源码行片段+箭头、`explain <CODE>` 解释子命令、`W-UNUSED` 未使用警告、53+ 个诊断码（错误 E- / 警告 W- / 提示 H-）。
-
-## 快速开始
+## 安装
 
 ```bat
-gradlew.bat fatJar                       # 构建 fat jar
-java -jar build/libs/sublimation.jar check hello.subl
-node out.js                              # 运行
+gradlew.bat fatJar                              # 编译出 build/libs/sublimation.jar
+java -jar build/libs/sublimation.jar compile MY_PROJECT -o out.js
+node out.js
 ```
 
-详见 [快速上手](快速上手)。
+## Hello World
 
-## 吉祥物：芙芙莎明（5-HT）
+```subl
+@impure                            // main 有副作用，标出来
+fun main() {
+    print("Hello, Sublimation!")
+}
+```
 
-Sublimation 的社区情绪稳定剂——桃发黑眼圈、头顶 ∀ 发光发夹、λ 工牌 + 苯环，**命苦但温柔，表情包管够**。
+## 变量与基本类型
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/inline-function/Sublimation/main/brand/5-HT/表情包/灵感.jpg" alt="芙芙莎明 · 灵感" width="150"/>
-</p>
+```subl
+var n = 42                          // Nat（自然数，n≥0）
+var x: Int = -3                     // Int（整数）
+var s = "hello"                     // Str
+var b = true                        // Bool
+```
 
-完整形象设定见仓库 [`brand/5-HT/形象.md`](https://github.com/inline-function/Sublimation/blob/main/brand/5-HT/形象.md)。
+基本类型：`Nat` `Int` `Rat` `Str` `Bool` `Null`，以及容器 `List[T]` `Set[T]` `Map[K,V]` `Optional[T]` `Result[T,E]`、元组 `(A,B)`。
 
-## 文档导航
+## 函数
 
-| 页面 | 内容 |
-|---|---|
-| [简介](简介) | 定位、语言立场、编译器分级、编译管线 |
-| [快速上手](快速上手) | 新人向心智模型、语法速览、报错怎么读 |
-| [语言语法](语言语法) | 详细文法、诊断码 |
-| [模块系统](模块系统) | P0 目录即模块、挂载、可见性 |
-| [上下文系统](上下文系统) | 命题弥散、自动推理、与主流证明器对比 |
-| [空安全系统](空安全系统) | v2.0 空安全（T?/?:/>:/?T 智能转换） |
-| [副作用与可变性控制](副作用与可变性控制) | 纯度规范、@mut/immutable/untouch |
-| [异步](异步) | v2.0 异步（@async/Task/Channel） |
-| [高阶类型](高阶类型) | v2.0 HKT（kind/字典分发/kind 合一） |
-| [标准库](标准库) | v2.0 标准库与内建（字符串/List/IO/Math/Time/Random） |
-| [报错与诊断](报错与诊断) | 诊断码索引、`--explain`、源码片段、W-UNUSED |
-| [术语表](术语表) | 专门术语收拢（定义 → 出处） |
+```subl
+fun add(a: Nat, b: Nat): Nat = a + b            // 纯函数（默认，可以写表达式体）
+fun greet(name: Str): Str {                       // 块体
+    return "Hello, " + name
+}
+```
 
-仓库完整文档见 https://github.com/inline-function/Sublimation/blob/main/doc/
+## 自动证明（上下文系统）
+
+Sublimation 的与众不同之处：函数可以**携带命题**，编译器帮你自动证明。
+
+```subl
+fun capped(score: Nat)<score <= 100>: Nat = score   // <score<=100> 是"上文"：调用前必须满足
+```
+
+调用 `capped(50)` 自动证明 `50 <= 100`（常量折叠）——通过。
+调用 `capped(200)` 证明 `200 <= 100` 失败 → **编译错误**。
+
+### 因为/所以/又因为
+
+```subl
++∵ 3 >= 0                // "又因为"：从上下文推出，验证后注入 Γ
+∴ 3 >= 0                 // "所以"：求证，证不出即编译错误
+```
+
+### 区间穷尽检查
+
+```subl
+fun grade(score: Nat)<score ∈ (0..30)>: Str {
+    when(score in _) {          // 区间模式匹配——编译器证明三个分支覆盖了 (0..30)
+        (0 .. 10)  -> return "低"
+        (11 .. 20) -> return "中"
+        (21 .. 30) -> return "高"
+    }
+}
+```
+
+## 模式匹配（when）
+
+```subl
+when (x) {
+    0       -> print("零")
+    x if x > 10 -> print("大")
+    else    -> print("其他")
+}
+
+// 无主题条件 when（没有 subject）：
+when {
+    n < 0  -> print("负")
+    n == 0 -> print("零")
+    else   -> print("正")
+}
+```
+
+## 空安全
+
+没有 `null` 裸奔——可空用 `Optional[T]`：
+
+```subl
+var m: Optional[Nat] = Some(42)
+var v = when (m) { Some(x) -> x; None -> 0 }   // 解构取值
+var y = maybe?.field                             // 安全调用：None 时短路
+```
+
+## 结构体与类型类
+
+```subl
+struct User(name: Str, age: Nat)
+
+class Show {
+    fun show(): Str
+}
+impl Show for User {
+    fun show(): Str = "{ name=" + self.name + ", age=" + self.age + " }"
+}
+var u = User("Alice", 25)
+print(u.show())                          // { name=Alice, age=25 }
+```
+
+## 纯度控制
+
+函数默认**纯**（无副作用）。有副作用标 `@impure`；就地改参数标 `@mut`：
+
+```subl
+fun pure(x: Nat): Nat = x + 1           // 默认纯
+
+@impure
+fun log(msg: Str) { print(msg) }        // 副作用
+
+@mut var counter = 0
+counter = counter + 1                      // 可变变量需标 @mut
+```
+
+## 容器
+
+```subl
+var xs = listOf(1, 2, 3)
+xs.map({ v -> v + 1 })          // [2, 3, 4]
+xs.filter({ v -> v > 1 })       // [2, 3]
+xs.fold(0, { v, a -> a + v })   // 6
+
+var m = mapEmpty[Str, Nat]()
+m = m.put("a", 1).put("b", 2)           // 不可变：put 返回新 Map
+m.get("a")                              // Some(1)
+```
+
+## 目录即模块
+
+每个目录 = 一个模块，`stdlib/` 自动挂载（不需 `mount`），跨模块自动解析：
+
+```
+MY_PROJECT/
+  main.subl          ← 根模块
+  stdlib/            ← 自动挂载（logic.subl + classic.subl + collection.subl）
+  MY_PROJECT.settings ← mount 其他模块
+```
+
+## 下一步
+
+→ [语言样式规范](语言样式规范) — 写出可读的 Sublimation 代码
+→ [上下文系统](上下文系统) — 自动证明深入
+→ [模式匹配](模式匹配) — when、when-in、穷尽性
+→ [结构体与类型类](结构体与类型类) — struct / class / impl
+→ [副作用与可变性控制](副作用与可变性控制) — 纯度纪律
+→ [空安全](空安全) — Optional 使用指南
+→ [容器](容器) — List / Set / Map / Optional / Result
+→ [异步](异步) — 协程与 Channel
